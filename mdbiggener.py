@@ -27,12 +27,11 @@ __author__ = 'Ilya Razmanov'
 __copyright__ = '(c) 2025-2026 Ilya Razmanov'
 __credits__ = 'Ilya Razmanov'
 __license__ = 'unlicense'
-__version__ = '26.11.7.11'  # 7 Nov 2026
+__version__ = '26.12.10.18'
 __maintainer__ = 'Ilya Razmanov'
 __email__ = 'ilyarazmanov@gmail.com'
 __status__ = 'Development'
 
-from copy import deepcopy
 from pathlib import Path
 from random import randbytes  # Used for random icon only
 from time import ctime, time
@@ -260,11 +259,8 @@ def GetSource(event=None) -> None:
     ini_x.set(XNEW)
     ini_y.set(YNEW)
 
-    """ ┌────────────────────────────────────────────┐
-        │ Creating deep copy of source 3D list       │
-        │ to avoid accumulating repetitive filtering │
-        └────────────────────────────────────────────┘ """
-    result_image = deepcopy(source_image)
+    # ↓ Creating deep copy of source 3D list
+    result_image = [[[channel for channel in pixel] for pixel in row] for row in source_image]
 
     """ ┌───────────────┐
         │ Viewing image │
