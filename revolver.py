@@ -27,12 +27,11 @@ __author__ = 'Ilya Razmanov'
 __copyright__ = '(c) 2025-2026 Ilya Razmanov'
 __credits__ = 'Ilya Razmanov'
 __license__ = 'unlicense'
-__version__ = '26.11.6.11'
+__version__ = '26.12.10.13'
 __maintainer__ = 'Ilya Razmanov'
 __email__ = 'ilyarazmanov@gmail.com'
 __status__ = 'Development'
 
-from copy import deepcopy
 from math import cos, radians, sin
 from pathlib import Path
 from random import randbytes  # Used for random icon only
@@ -230,11 +229,8 @@ def GetSource(event=None) -> None:
 
     XNEW, YNEW = (X, Y)
 
-    """ ┌────────────────────────────────────────────┐
-        │ Creating deep copy of source 3D list       │
-        │ to avoid accumulating repetitive filtering │
-        └────────────────────────────────────────────┘ """
-    result_image = deepcopy(source_image)
+    # ↓ Creating deep copy of source 3D list
+    result_image = [[[channel for channel in pixel] for pixel in row] for row in source_image]
 
     """ ┌───────────────┐
         │ Viewing image │
